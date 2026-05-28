@@ -1,0 +1,6 @@
+{
+  "name": "Faith's Birthday Surprise",
+  "description": "A sweet, sparkly, and highly funny interactive birthday lookbook, soundboard synth, and praise generator created specifically for Faith's 28th birthday.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

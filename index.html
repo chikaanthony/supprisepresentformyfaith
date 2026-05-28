@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Faith's Sweet 28 Birthday Lookbook & Hype Engine 🧁</title>
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Playful and Editorial typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              cute: ['"Fredoka"', 'sans-serif'],
+            },
+            colors: {
+              cotton: {
+                50: '#FFF5F7',
+                100: '#FFEBEF',
+                200: '#FFCCD5',
+                300: '#FFA3B5',
+                400: '#FF6B8B',
+                500: '#FF3B66',
+                600: '#E01E49',
+              },
+              champagne: '#FFFDF9',
+              gold: '#E5A93B',
+              lavender: {
+                DEFAULT: '#E9D5FF',
+                dark: '#7C3AED',
+              }
+            },
+            animation: {
+              'spin-slow': 'spin 18s linear infinite',
+              'float': 'float 4s ease-in-out infinite',
+              'bounce-gentle': 'bounceGentle 2s ease-in-out infinite',
+              'sparkle': 'sparkle 1.5s ease-in-out infinite',
+              'wiggle': 'wiggle 0.5s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                '50%': { transform: 'translateY(-15px) rotate(2deg)' },
+              },
+              bounceGentle: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-6px)' },
+              },
+              sparkle: {
+                '0%, 100%': { opacity: 0.3, transform: 'scale(1)' },
+                '50%': { opacity: 1, transform: 'scale(1.2)' },
+              },
+              wiggle: {
+                '0%, 100%': { transform: 'rotate(-3deg)' },
+                '50%': { transform: 'rotate(3deg)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style type="text/css">
+      body {
+        background-color: #FFF5F7;
+        color: #3F3F46;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow-x: hidden;
+      }
+      
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #FFF5F7;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #FFAAC0;
+        border: 2px solid #FFF5F7;
+        border-radius: 8px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #FF6B8B;
+      }
+
+      /* Playful Polaroid Card Styles */
+      .polaroid-card {
+        background: #FFFFFF;
+        padding: 14px 14px 28px 14px;
+        box-shadow: 0 10px 25px -5px rgba(255, 107, 139, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(255, 186, 200, 0.3);
+        transform: rotate(var(--tw-rotate, 0deg));
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .polaroid-card:hover {
+        transform: scale(1.05) rotate(0deg) translateY(-8px);
+        box-shadow: 0 20px 35px -5px rgba(255, 107, 139, 0.3);
+        z-index: 30;
+      }
+
+      /* Sparkly Canvas */
+      #balloon-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 25;
+      }
+
+      /* Floating Sticker Layer */
+      .sticker {
+        filter: drop-shadow(0 4px 6px rgba(255, 107, 139, 0.2));
+        transition: all 0.3s ease;
+      }
+      .sticker:hover {
+        transform: scale(1.2) rotate(8deg);
+      }
+
+      /* Envelope Styling */
+      .envelope-wrapper {
+        perspective: 1000px;
+      }
+      .envelope {
+        position: relative;
+        background: #FFCCD5;
+        transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-style: preserve-3d;
+      }
+      .envelope.open {
+        transform: translateY(100px);
+      }
+      .envelope-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 0;
+        border-top: 100px solid #FF6B8B;
+        border-left: 150px solid transparent;
+        border-right: 150px solid transparent;
+        transform-origin: top;
+        transition: transform 0.6s ease;
+        z-index: 5;
+      }
+      @media(max-width: 640px) {
+        .envelope-flap {
+          border-top-width: 70px;
+          border-left-width: 135px;
+          border-right-width: 135px;
+        }
+      }
+      .envelope.open .envelope-flap {
+        transform: rotateX(180deg);
+        z-index: 1;
+      }
+      .letter-content {
+        position: absolute;
+        bottom: 0;
+        left: 10px;
+        right: 10px;
+        height: 90%;
+        background: #FFFFFF;
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 2;
+      }
+      .envelope.open .letter-content {
+        transform: translateY(-160px);
+        height: auto;
+        min-height: 480px;
+        z-index: 10;
+        box-shadow: 0 -15px 35px rgba(255, 107, 139, 0.2);
+      }
+
+      /* Clicky sparkles */
+      .glitter-sparkle {
+        position: absolute;
+        pointer-events: none;
+        background: linear-gradient(135deg, #FF6B8B, #FFD085, #A78BFA);
+        border-radius: 50%;
+        animation: blastOut 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+      }
+      @keyframes blastOut {
+        0% { transform: scale(0); opacity: 1; }
+        100% { transform: translate(var(--tw-tx, 0), var(--tw-ty, 0)) scale(var(--tw-scale, 1.2)); opacity: 0; }
+      }
+    </style>
+  </head>
+  <body class="bg-cotton-50 text-neutral-800 antialiased select-none overflow-x-hidden">
+
+    <!-- CANVAS FOR SIMULATED HELIUM BALLOONS AND STARS -->
+    <canvas id="balloon-canvas"></canvas>
+
+    <!-- FLOATING INTERACTIVE BACKGROUND ELEMENTS -->
+    <div class="fixed top-12 left-8 w-16 h-16 sticker select-none pointer-events-none z-10 animate-float opacity-30">🎈</div>
+    <div class="fixed top-1/3 right-12 w-14 h-14 sticker select-none pointer-events-none z-10 animate-float opacity-20" style="animation-delay: 1.5s;">👑</div>
+    <div class="fixed bottom-16 left-12 w-20 h-20 sticker select-none pointer-events-none z-10 animate-float opacity-40" style="animation-delay: 2.5s;">🎂</div>
+    <div class="fixed bottom-24 right-16 w-16 h-16 sticker select-none pointer-events-none z-10 animate-float opacity-20" style="animation-delay: 0.8s;">🍹</div>
+
+    <!-- AUDIO WIDGET FOR MUSIC fallback -->
+    <audio id="bg-audio" loop preload="auto">
+      <source src="background_music.mp3" type="audio/mpeg">
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. THE EXTREMELY FUNNY WELCOME GATE OVERLAY -->
+    <div id="welcome-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-cotton-100 via-rose-100 to-indigo-100 text-[#DF1A48] p-6 text-center">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/40 via-transparent to-transparent pointer-events-none"></div>
+      
+      <!-- Interactive floating sticker -->
+      <div class="text-7xl mb-6 animate-bounce-gentle select-none hover:rotate-12 cursor-pointer transition-transform" onclick="playCuteSynth('pop')">💅</div>
+      
+      <div class="max-w-xl w-full flex flex-col items-center relative z-10">
+        <span class="font-cute text-sm tracking-widest text-cotton-500 font-bold mb-3 uppercase bg-white/80 px-4 py-1.5 rounded-full border border-pink-200 shadow-sm animate-pulse">
+          ✨ CONFIDENTIAL ACCESS PASSPORT ✨
+        </span>
+        
+        <h1 class="font-serif text-5xl md:text-7xl font-bold tracking-tight text-neutral-800 leading-none my-4">
+          Happy Birthday <br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cotton-400 via-pink-500 to-indigo-500 drop-shadow-sm font-cute italic">Big Faith!</span>
+        </h1>
+        
+        <div class="w-16 h-[4px] bg-cotton-400 rounded-full my-6"></div>
+        
+        <p class="font-sans text-sm md:text-base text-neutral-600 font-medium leading-relaxed max-w-md mb-8">
+          Warning: Standard wishes have been banned. You are entering a highly classified, pink, sparkly zone designed entirely to praise your mental profile (and slightly call out your mirror prep speed).
+        </p>
+
+        <!-- Bubble Trigger Button -->
+        <button id="enter-button" class="group relative px-10 py-5 bg-gradient-to-r from-cotton-400 to-cotton-500 text-white rounded-full font-cute text-sm tracking-[0.2em] font-bold uppercase shadow-lg shadow-pink-200 hover:shadow-xl hover:shadow-pink-300 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer overflow-hidden">
+          <span class="relative z-10 flex items-center justify-center gap-2">
+            UNLOCK SWEETNESS 🔓
+          </span>
+          <span class="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
+        </button>
+
+        <span class="font-mono text-[10px] text-neutral-500 tracking-wider mt-6 flex items-center gap-2 bg-white/50 px-3 py-1 rounded-full">
+          📣 SOUND LEVEL ON MAXIMUM!
+        </span>
+      </div>
+    </div>
+
+
+    <!-- HEADER STATUS PANEL -->
+    <header class="absolute top-0 inset-x-0 z-40 bg-white/60 backdrop-blur-md border-b border-pink-100 flex items-center justify-between px-6 md:px-12 py-4">
+      <div class="font-cute text-sm tracking-wider text-cotton-600 flex items-center gap-2">
+        <span class="animate-spin-slow text-lg">👑</span>
+        <span class="font-bold">FAITH COUTURE</span> 
+        <span class="text-neutral-300">|</span> 
+        <span class="font-mono text-2xs bg-cotton-100 text-cotton-600 px-2.5 py-0.5 rounded-full select-none font-bold">N° 28</span>
+      </div>
+      
+      <!-- Live Funny Telemetry Stats Panel -->
+      <div class="hidden lg:flex items-center gap-6 font-mono text-[11px] text-neutral-500">
+        <span class="flex items-center gap-2 font-medium bg-rose-50 px-3 py-1 rounded-md border border-rose-100">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+          CAKE DEPOSIT SECURED
+        </span>
+        <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-md border border-purple-200 font-bold">
+          VIBE STATUS: UNMATCHED
+        </span>
+      </div>
+
+      <div class="font-cute text-xs text-cotton-600 tracking-widest bg-white shadow-inner border border-rose-100 py-1.5 px-4 rounded-full font-bold flex items-center gap-1.5">
+        MAY 28, 2026 🍡
+      </div>
+    </header>
+
+
+    <!-- MAIN CONTENT BODY -->
+    <main class="relative z-10 w-full flex flex-col pt-24">
+
+      <!-- 2. HERO HIGHLIGHTS -->
+      <section class="min-h-[85vh] flex flex-col justify-center relative px-6 md:px-16 py-12 md:py-20 overflow-hidden">
+        
+        <!-- Big Bubble Circle Background Accent -->
+        <div class="absolute -top-[10%] -left-[10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-tr from-rose-100/50 to-indigo-100/20 blur-3xl pointer-events-none select-none z-0"></div>
+        <div class="absolute top-[40%] right-[-10%] w-[45vw] h-[45vw] rounded-full bg-gradient-to-bl from-pink-200/40 to-yellow-100/30 blur-3xl pointer-events-none select-none z-0"></div>
+
+        <!-- TWO COLUMN LAYOUT AT DESKTOP -->
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+          
+          <!-- LEFT SIDE: HYPE TEXT && SOUNDBOARD INTERACTION -->
+          <div class="lg:col-span-7 flex flex-col items-start text-center lg:text-left">
+            <span class="mx-auto lg:mx-0 font-cute text-xs tracking-[0.25em] text-cotton-500 font-bold bg-white border border-pink-200 shadow-sm px-4.5 py-1.5 rounded-full uppercase mb-6 flex items-center gap-2">
+              <span>🌸</span> THE CELESTIAL MAJESTY OF FAITH
+            </span>
+            
+            <h2 class="font-serif text-5xl sm:text-6xl md:text-8xl font-bold text-neutral-800 leading-tight mb-6">
+              Happy Birthday, <br>
+              <span class="font-cute bg-gradient-to-r from-cotton-400 via-rose-500 to-purple-600 bg-clip-text text-transparent italic tracking-wide">
+                Big Faith! 👑✨
+              </span>
+            </h2>
+            
+            <p class="font-sans text-sm md:text-lg text-neutral-600 font-normal leading-relaxed max-w-xl mb-10">
+              A tailor-made internet sanctuary celebrating the swimming champion, standard-elevater, and undisputed master of elegant mirror reviews. Dive in to view your bespoke lookbook and play your personal soundboard instrument!
+            </p>
+
+            <!-- Playful call to actions buttons block -->
+            <div class="flex flex-wrap gap-4 items-center justify-center lg:justify-start w-full">
+              <a href="#gallery-section" class="px-8 py-4 bg-cotton-400 hover:bg-cotton-500 text-white font-cute text-xs tracking-wider uppercase font-bold rounded-full shadow-lg shadow-rose-200/80 hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300">
+                SCROLL TO MY PHOTOS 📸
+              </a>
+              <button onclick="playCuteSynth('horn')" class="px-6 py-4 bg-white border-2 border-dashed border-cotton-300 text-cotton-500 hover:border-cotton-500 font-cute text-xs tracking-wider uppercase font-bold rounded-full hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                BLOW PARTY HORN 🎉📯
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE: TILTED POLAROID HIGHLIGHT HERO CARD -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+            
+            <!-- Polaroid Frame Wrapper -->
+            <div class="polaroid-card max-w-[340px] md:max-w-[400px] w-full transform -rotate-3 hover:rotate-1 relative select-none">
+              
+              <!-- Pink Washi Tape Accent Decor on Polaroid top -->
+              <div class="absolute -top-5 left-1/3 w-32 h-10 bg-pink-100/75 border border-pink-200/50 transform -rotate-6 backdrop-blur-sm z-30 flex items-center justify-center font-mono text-[10px] uppercase font-bold text-cotton-600 select-none">
+                📍 FIRST CHIEF COVER
+              </div>
+              
+              <!-- Image element -->
+              <div class="w-full aspect-[4/5] bg-neutral-100 overflow-hidden relative rounded-xs">
+                <img id="hero-image" 
+                     src="faith1.jpg" 
+                     alt="Faith Portrait" 
+                     class="w-full h-full object-cover object-top filter contrast-[1.03] hover:scale-105 transition-transform duration-700" />
+              </div>
+              
+              <!-- Cute Caption -->
+              <div class="pt-5 flex flex-col items-center text-center">
+                <span class="font-cute text-base font-bold text-neutral-800">Couture Radiance 👸🏻</span>
+                <span class="font-mono text-3xs text-neutral-400 mt-1 uppercase tracking-widest">COUTURE FILE N° 01 // 100% UNBEATABLE</span>
+              </div>
+            </div>
+
+            <!-- Funny Floating Balloon sticker anchored to Polaroid -->
+            <div class="absolute -top-10 -right-2 w-12 h-12 text-3xl animate-bounce-gentle">🎈</div>
+            <div class="absolute -bottom-8 -left-6 w-12 h-12 text-3xl animate-bounce-gentle" style="animation-delay: 1.2s;">✨</div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- 3. INTERACTIVE "FAITH HYPE ENGINE" DEVICE GAME -->
+      <section id="hype-engine-section" class="py-20 bg-gradient-to-b from-transparent to-cotton-100/40 relative">
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+          
+          <!-- Board header decoration -->
+          <div class="text-center mb-10">
+            <span class="font-cute text-2xs text-cotton-500 font-bold bg-white border border-pink-200 inline-block px-4 py-1.5 rounded-full uppercase shadow-xs mb-3">
+              👾 INTERACTIVE CONSOLE 👾
+            </span>
+            <h3 class="font-serif text-3xl md:text-5xl font-bold text-neutral-800">
+              The Big Faith Hype Generator
+            </h3>
+            <p class="font-sans text-xs md:text-sm text-neutral-500 tracking-wider uppercase mt-1">
+              Select an auxiliary system button below to fetch a customized live telemetry review or praise.
+            </p>
+          </div>
+
+          <!-- The Custom Neon Console Box Container -->
+          <div class="bg-white border-2 border-pink-200 rounded-2xl p-6 md:p-8 shadow-xl shadow-pink-100/50 relative overflow-hidden">
+            <!-- Retro console header -->
+            <div class="flex items-center justify-between border-b border-pink-100 pb-4 mb-6">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-400 animate-pulse"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-indigo-400"></span>
+              </div>
+              <span class="font-mono text-[9px] text-[#A2A2D2] uppercase tracking-[0.2em] font-bold">SYSTEM CORE MODE // ACTIVE VIBES</span>
+            </div>
+
+            <!-- Giant Screen readout displays -->
+            <div class="bg-cotton-50/50 rounded-xl p-6 border border-pink-100 relative min-h-[120px] flex flex-col justify-center items-center text-center">
+              <div id="vibe-screen-content" class="transition-all duration-300">
+                <p class="font-cute text-lg md:text-2xl text-neutral-800 font-bold leading-normal">
+                  "Faith is currently swimming like an absolute champion and having her cake safely transported!" 🥇🍰
+                </p>
+                <span id="vibe-screen-tag" class="font-mono text-[10px] text-cotton-500/80 uppercase font-bold tracking-widest mt-2 block">
+                  SYSTEM LEVEL: CHIEFTAIN PRESET
+                </span>
+              </div>
+              
+              <!-- Decorative retro screen filter line -->
+              <div class="absolute inset-x-0 bottom-0 top-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,_rgba(0,0,0,0.05)_50%),_linear-gradient(90deg,_rgba(255,0,0,0.02),_rgba(0,255,0,0.01),_rgba(0,0,255,0.02))] bg-[size:100%_4px,_6px_100%] pointer-events-none rounded-xl"></div>
+            </div>
+
+            <!-- Clicky Auxiliary Buttons -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+              
+              <button onclick="triggerHype('compliment')" class="cursor-pointer py-3.5 bg-gradient-to-r from-pink-400 to-rose-400 text-white font-cute text-2xs tracking-widest uppercase font-bold rounded-xl shadow-md border-b-4 border-rose-500 hover:border-b-2 hover:-translate-y-0.5 active:translate-y-1 transition-all">
+                GIVE HYPE 💖
+              </button>
+              
+              <button onclick="triggerHype('telemetry')" class="cursor-pointer py-3.5 bg-gradient-to-r from-purple-400 to-indigo-400 text-white font-cute text-2xs tracking-widest uppercase font-bold rounded-xl shadow-md border-b-4 border-indigo-500 hover:border-b-2 hover:-translate-y-0.5 active:translate-y-1 transition-all">
+                VIBE REVIEW 🔮
+              </button>
+              
+              <button onclick="triggerHype('swimming')" class="cursor-pointer py-3.5 bg-gradient-to-r from-teal-400 to-emerald-400 text-white font-cute text-2xs tracking-widest uppercase font-bold rounded-xl shadow-md border-b-4 border-emerald-500 hover:border-b-2 hover:-translate-y-0.5 active:translate-y-1 transition-all">
+                SWIM SPEEDOMETER 🏊‍♀️
+              </button>
+              
+              <button onclick="triggerHype('cake')" class="cursor-pointer py-3.5 bg-gradient-to-r from-amber-400 to-orange-400 text-white font-cute text-2xs tracking-widest uppercase font-bold rounded-xl shadow-md border-b-4 border-orange-500 hover:border-b-2 hover:-translate-y-0.5 active:translate-y-1 transition-all">
+                CAKE STATUS 🎂
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- 4. THE INTERACTIVE LOOKBOOK GRID — PLURALITY OF REAL PORTRAITS -->
+      <section id="gallery-section" class="py-24 px-6 md:px-12 bg-white relative">
+        <div class="max-w-7xl mx-auto">
+          
+          <!-- Creative Header -->
+          <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6 relative z-10 border-b border-pink-100 pb-8">
+            <div>
+              <span class="font-cute text-xs tracking-widest text-[#DF1A48] font-bold mb-2 block uppercase">
+                🌸 DIRECTORY OF EXCELLENCE // 16 SLIDES
+              </span>
+              <h3 class="font-serif text-3xl md:text-5xl font-bold text-neutral-800 tracking-tight">
+                Feed Your Eyes. <span class="text-3xl text-rose-500 animate-bounce">💅✨</span>
+              </h3>
+            </div>
+            <div class="max-w-xs pl-6 border-l-2 border-pink-200">
+              <p class="font-sans text-[11px] md:text-xs text-neutral-500 tracking-wider uppercase leading-relaxed font-semibold">
+                Click any gorgeous polaroid look below to unlock the festive visual cinema theater! Full autoplay + zoom presets loaded.
+              </p>
+            </div>
+          </div>
+
+          <!-- THE MEMEIFIED MASONRY BENTO GRID GALLERY -->
+          <!-- We link faith1.jpg to faith16.jpg precisely as loaded in user assets -->
+          <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 relative z-10">
+            
+            <!-- CARD 1 -->
+            <div onclick="openLightbox(0)" class="polaroid-card group cursor-pointer" style="--tw-rotate: -1.5deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith1.jpg" alt="Faith Look 1" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 01</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Couture Radiance</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Faith literally commanding the room. 💖</p>
+              </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div onclick="openLightbox(1)" class="polaroid-card group cursor-pointer" style="--tw-rotate: 2deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith2.jpg" alt="Faith Look 2" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 02</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Golden Attitude</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Mirror selfie check. Decisive face! 💅</p>
+              </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div onclick="openLightbox(2)" class="polaroid-card group cursor-pointer" style="--tw-rotate: -2.5deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith3.jpg" alt="Faith Look 3" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 03</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Luxury Shimmer</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Looking like a billionaire heiress! 💸</p>
+              </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div onclick="openLightbox(3)" class="polaroid-card group cursor-pointer" style="--tw-rotate: 1deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith4.jpg" alt="Faith Look 4" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 04</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Aesthetic Grace</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Outfit review score: A++ standard. 🤩</p>
+              </div>
+            </div>
+
+            <!-- CARD 5 -->
+            <div onclick="openLightbox(4)" class="polaroid-card group cursor-pointer" style="--tw-rotate: 2.2deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith5.jpg" alt="Faith Look 5" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 05</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Classic Elegance</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">This pose took 45 attempts. Respect! 🏆</p>
+              </div>
+            </div>
+
+            <!-- CARD 6 -->
+            <div onclick="openLightbox(5)" class="polaroid-card group cursor-pointer" style="--tw-rotate: -1.8deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith6.jpg" alt="Faith Look 6" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 06</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Chic Silhouette</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Dazzling model focus preset. 💫</p>
+              </div>
+            </div>
+
+            <!-- CARD 7 -->
+            <div onclick="openLightbox(6)" class="polaroid-card group cursor-pointer" style="--tw-rotate: 1.5deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith7.jpg" alt="Faith Look 7" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 07</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Visual Poetry</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">High-end movie star vibe loading. 🎞️</p>
+              </div>
+            </div>
+
+            <!-- CARD 8 -->
+            <div onclick="openLightbox(7)" class="polaroid-card group cursor-pointer" style="--tw-rotate: -2.3deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith8.jpg" alt="Faith Look 8" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 08</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Sunset Focus</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Golden hour doesn't bargain. Beautiful. 🌅</p>
+              </div>
+            </div>
+
+            <!-- CARD 9 -->
+            <div onclick="openLightbox(8)" class="polaroid-card group cursor-pointer" style="--tw-rotate: -1.2deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith9.jpg" alt="Faith Look 9" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 09</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">The Allure Mode</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Big Faith attitude preset: Maximum. 😎</p>
+              </div>
+            </div>
+
+            <!-- CARD 10 -->
+            <div onclick="openLightbox(9)" class="polaroid-card group cursor-pointer" style="--tw-rotate: 2.1deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith10.jpg" alt="Faith Look 10" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 10</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Floral Golden Hour</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Staring directly into our credit score. 💸</p>
+              </div>
+            </div>
+
+            <!-- CARD 11 -->
+            <div onclick="openLightbox(10)" class="polaroid-card group cursor-pointer" style="--tw-rotate: -2.2deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith11.jpg" alt="Faith Look 11" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 11</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Faith's Smile</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Rarest gem alert! Instant joyful vibe! 😄</p>
+              </div>
+            </div>
+
+            <!-- CARD 12 -->
+            <div onclick="openLightbox(11)" class="polaroid-card group cursor-pointer" style="--tw-rotate: 1.7deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith12.jpg" alt="Faith Look 12" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 12</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Vogue Demeanor</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Serving look after look. Outstanding! 👑</p>
+              </div>
+            </div>
+
+            <!-- CARD 13 -->
+            <div onclick="openLightbox(12)" class="polaroid-card group cursor-pointer" style="--tw-rotate: -1.3deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith13.jpg" alt="Faith Look 13" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 13</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Timeless Silhouette</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Walking so fast standard traffic slows down. 🚶‍♀️</p>
+              </div>
+            </div>
+
+            <!-- CARD 14 -->
+            <div onclick="openLightbox(13)" class="polaroid-card group cursor-pointer" style="--tw-rotate: 2.4deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith14.jpg" alt="Faith Look 14" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 14</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Gold Accent Details</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Coordinates check: completely flawless. ✨</p>
+              </div>
+            </div>
+
+            <!-- CARD 15 -->
+            <div onclick="openLightbox(14)" class="polaroid-card group cursor-pointer" style="--tw-rotate: -2deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith15.jpg" alt="Faith Look 15" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 15</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Feminine Force</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Undisputed queen of standard-setting! 👊</p>
+              </div>
+            </div>
+
+            <!-- CARD 16 -->
+            <div onclick="openLightbox(15)" class="polaroid-card group cursor-pointer" style="--tw-rotate: 1.2deg;">
+              <div class="w-full aspect-[4/5] overflow-hidden bg-neutral-50 rounded-xs relative">
+                <img class="w-full h-full object-cover object-top filter grayscale-[20%] hover:grayscale-0 transition-all duration-700" src="faith16.jpg" alt="Faith Look 16" />
+                <span class="absolute top-2 right-2 bg-cotton-500/90 text-white font-mono text-[9px] px-2 py-0.5 rounded-full font-bold">N° 16</span>
+              </div>
+              <div class="pt-4 text-center">
+                <h4 class="font-cute text-sm font-bold text-neutral-800">Pure Presence</h4>
+                <p class="font-mono text-[9px] text-[#A81F40] uppercase tracking-widest mt-1">Closing statement: Perfection achieved. 🌟</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- 5. THE EMPIRE BUILDER'S ENVELOPE SURPRISE (FUNNY INTERACTIVE MESSAGE) -->
+      <section id="note-section" class="py-24 px-6 relative flex flex-col items-center justify-center bg-gradient-to-br from-cotton-50 to-rose-200/40 overflow-hidden border-t border-pink-100">
+        
+        <div class="text-center mb-12 select-none">
+          <span class="font-cute text-2xs text-[#DF1A48] font-bold bg-white border border-pink-200 px-4 py-1.5 rounded-full uppercase shadow-xs mb-3 inline-block">
+            🎁 SECURED DISPATCH // COGNIZANT 🎁
+          </span>
+          <h3 class="font-serif text-3xl md:text-5xl font-bold text-neutral-800">
+            A Letter From Your Biggest Fan
+          </h3>
+          <p class="font-sans text-xs text-neutral-500 uppercase tracking-widest mt-2">
+            Click the golden heart sticker seal below to break the seal and slide the note open!
+          </p>
+        </div>
+
+        <!-- ENVELOPE INTERACTIVE MODULE -->
+        <div class="envelope-wrapper max-w-lg w-full h-[320px] relative mt-6 flex justify-center items-center">
+          
+          <div id="interactive-envelope" onclick="toggleEnvelope(event)" class="envelope cursor-pointer w-full h-64 rounded-xl shadow-2xl relative z-10 select-none flex items-center justify-center">
+            
+            <!-- Envelope Flap element -->
+            <div class="envelope-flap rounded-t-xl"></div>
+            
+            <!-- Gold Heart Seal button -->
+            <div class="absolute z-20 top-1/2 -translate-y-12 flex flex-col items-center justify-center">
+              <button class="w-16 h-16 rounded-full bg-white hover:bg-rose-50 border-4 border-yellow-400 flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+                <span class="text-3xl text-rose-500 animate-wiggle inline-block">💖</span>
+              </button>
+              <span id="seal-text" class="font-cute text-3xs font-bold text-cotton-600 tracking-wider bg-white px-2 py-0.5 rounded-full border border-pink-100 mt-2 shadow-xs uppercase">
+                TAP TO OPEN
+              </span>
+            </div>
+
+            <!-- The Slid-out Letter Paper itself -->
+            <div id="interactive-letter" class="letter-content rounded-lg p-6 md:p-8 flex flex-col border border-pink-100 overflow-y-auto">
+              
+              <!-- Letter Header Area -->
+              <div class="flex justify-between items-start border-b border-pink-100 pb-4 mb-6">
+                <div>
+                  <span class="font-cute text-xs text-cotton-500 font-bold block uppercase">FROM // THE EMPIRE BUILDER</span>
+                  <span class="font-mono text-4xs text-neutral-400 uppercase tracking-widest">CLEARANCE: CONFIDENTIAL LEVEL 10</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-3xs text-neutral-500 uppercase tracking-widest block font-bold">PROT. N° 0528-98</span>
+                  <span class="font-cute text-[10px] text-emerald-500 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100 uppercase">
+                    CAKE UNIT SECURED 🍰
+                  </span>
+                </div>
+              </div>
+
+              <!-- Funny letter body -->
+              <div class="font-serif text-sm sm:text-base text-neutral-700 leading-relaxed space-y-6 max-w-full text-left">
+                <p class="font-cute text-xl font-bold text-neutral-800 leading-none">
+                  Hey Big Faith! 💅✨
+                </p>
+
+                <p>
+                  You already know I don't do <span class="text-[#FF3B66] font-bold font-cute italic">regular</span>, and I absolutely don't do basic text messages for birthday wishes. When I told you earlier this week that my value doesn't lie in standard materialistic items, I meant it. So, while everyone else is showering you with basic letters, I literally went ahead and <span class="bg-gradient-to-r from-pink-500 to-[#7C3AED] bg-clip-text text-transparent font-cute font-bold">built you a custom piece of the internet!</span>
+                </p>
+
+                <p>
+                  From early morning runs to late-night studies, you have consistently maintained a supreme profile—both mentally and physically—that <span class="font-serif italic font-bold text-neutral-800">commands respects and sets standards!</span> As you turn a year finer today, remember to keep elevating, keep setting extreme benchmarks, and never ever lower your barriers.
+                </p>
+
+                <p class="border-l-4 border-rose-300 pl-4 py-1 italic text-neutral-500 bg-rose-50/50 rounded-r-md">
+                  🏊‍♀️ Go enjoy your swimming session with your friends today, and enjoy every bite! Your birthday cake is fully guaranteed, heavily secured, and monitored on my end.
+                </p>
+
+                <!-- Signature footer look -->
+                <div class="pt-6 border-t border-pink-100 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+                  <div>
+                    <span class="font-mono text-[9px] text-[#A2A2D2] uppercase block tracking-widest font-semibold">SECURED DIGITAL EMBASSY SYST</span>
+                    <span class="font-cute text-[10px] text-pink-500 font-bold">STATUS: COUTURE SEALED</span>
+                  </div>
+                  <div class="text-left sm:text-right flex flex-col sm:items-end">
+                    <span class="font-cute text-lg text-cotton-500 font-bold">Happy Birthday, Big Faith! 🥱👊🏻</span>
+                    <span class="font-mono text-[9px] text-neutral-400 uppercase tracking-wider">VOLUME N° 28 // SIGNATURE ENCRYPTED</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Interactive celebration bursts generator -->
+        <button onclick="blastExplicitSparks(event)" class="cursor-pointer mt-16 group px-8 py-3.5 bg-white border-2 border-dashed border-cotton-300 hover:border-cotton-500 text-cotton-500 hover:text-white hover:bg-cotton-500 flex items-center gap-2 transition-all duration-300 rounded-full font-cute text-xs tracking-wider uppercase font-bold shadow-md shadow-pink-100">
+          INJECT CELEBRATORY SPARKS 🌌🎉
+        </button>
+      </section>
+
+      <!-- LIGHT CUTE FOOTER -->
+      <footer class="py-12 border-t border-pink-100 bg-white relative z-10 select-none">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p class="font-cute text-2xs text-neutral-400 tracking-widest uppercase font-semibold">
+            © 2026 FAITH-FESTSURPRISE. AUTHORIZED INTERNET RESIDENCY PRESET.
+          </p>
+          <div class="flex items-center gap-6">
+            <button onclick="scrollToTop()" class="cursor-pointer font-cute text-2xs text-cotton-500 hover:text-cotton-600 tracking-wider uppercase flex items-center gap-2 font-bold font-cute transition-colors bg-pink-50 hover:bg-pink-100 px-4 py-2 rounded-full border border-pink-200 shadow-xs">
+              Go to Top 🚀
+            </button>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+
+
+    <!-- CD RECORD VINYL CONTROLLER BACKUP IN THE BOTTOM CORNER -->
+    <div id="music-widget" class="fixed bottom-6 right-6 z-40 flex items-center gap-2 select-none">
+      
+      <!-- Mini CD Spinning Disc Toggle -->
+      <button id="music-btn" class="relative group w-14 h-14 bg-white p-1 rounded-full border border-pink-200 hover:border-pink-400 cursor-pointer shadow-lg shadow-pink-200/50 flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95" aria-label="Audio Controls">
+        
+        <!-- Pastel vinyl helper lines -->
+        <svg id="vinyl-cd" class="w-full h-full text-pink-100 transition-all duration-300" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="48" fill="#FFF1F3" stroke="#FFA3B5" stroke-width="2"/>
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#FFA3B5" stroke-dasharray="4,4" stroke-width="1"/>
+          <circle cx="50" cy="50" r="28" fill="none" stroke="#FFD1DC" stroke-width="1"/>
+          <circle cx="50" cy="50" r="15" fill="#FF8FAB"/>
+          <circle cx="50" cy="50" r="4" fill="#FFFFFF"/>
+        </svg>
+
+        <span class="absolute text-[#FF3B66] text-xs z-20 flex items-center justify-center">
+          <svg id="play-icon" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pause-icon" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+
+    <!-- 6. THE CANDY GRAPHIC LIGHTBOX THEATER MODAL -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden flex-col justify-between bg-black/98 backdrop-blur-md transition-all duration-500 overflow-hidden select-none">
+      
+      <!-- Top header ribbon bar -->
+      <div class="px-6 py-4 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent relative z-20 w-full mb-3">
+        <div class="font-cute text-xs tracking-wider text-neutral-300 font-bold flex items-center gap-3">
+          <span class="text-cotton-400">FAITH'S VIBE THEATER</span>
+          <span class="text-neutral-700">|</span>
+          <span id="lightbox-counter" class="bg-neutral-900 border border-neutral-800 px-3 py-1 rounded-full text-white font-mono text-xs">01 / 16</span>
+        </div>
+        
+        <div class="flex items-center gap-4">
+          <!-- Autoplay Button -->
+          <button id="slideshow-toggle" class="cursor-pointer font-cute text-3xs tracking-wider text-[#999] hover:text-white border border-neutral-800 hover:border-neutral-600 px-3.5 py-1.5 rounded-full uppercase flex items-center gap-1.5 transition-colors">
+            <span id="slideshow-status">Slideshow Off</span>
+            <span class="w-[6px] h-[6px] rounded-full bg-neutral-600 inline-block" id="slideshow-dot"></span>
+          </button>
+          
+          <!-- Close button -->
+          <button onclick="closeLightbox()" class="cursor-pointer text-neutral-400 hover:text-cotton-300 flex items-center justify-center p-2 hover:bg-neutral-900 rounded-full transition-colors" aria-label="Close look">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Visual viewport -->
+      <div class="flex-1 flex items-center justify-center relative w-full px-6 md:px-24">
+        
+        <!-- Left prev look switch -->
+        <button onclick="prevLightboxSlide()" class="cursor-pointer absolute left-4 md:left-12 z-20 w-12 h-12 rounded-full border border-neutral-800 hover:border-cotton-300 flex items-center justify-center text-neutral-400 hover:text-white bg-neutral-950/50 hover:bg-black/90 transition-all duration-300 transform -translate-y-1/2 top-1/2" aria-label="Prev Look">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+          </svg>
+        </button>
+
+        <!-- Core image element with state triggers -->
+        <div class="relative max-w-full max-h-[72vh] md:max-h-[78vh] flex items-center justify-center overflow-hidden shadow-2xl shadow-rose-950/20 rounded-sm group/viewport">
+          <!-- Ambient glowing background orb helper behind look -->
+          <div class="absolute -inset-10 bg-cotton-500/10 blur-3xl pointer-events-none opacity-40"></div>
+          
+          <img id="lightbox-img" 
+               class="max-w-full max-h-[72vh] md:max-h-[78vh] object-contain transition-transform duration-[600ms] cubic-bezier(0.16, 1, 0.3, 1) transform scale-100 select-none rounded-lg" 
+               src="" 
+               alt="Faith Lookbook Slide" />
+          
+          <!-- Zoom helper triggers -->
+          <button id="lightbox-zoom-toggle" onclick="toggleLightboxZoom()" class="cursor-pointer absolute bottom-4 right-4 z-20 bg-black/80 hover:bg-black text-rose-300 border border-neutral-800 hover:border-rose-300 p-2.5 rounded-full opacity-100 sm:opacity-0 group-hover/viewport:opacity-100 transition-opacity duration-300" title="Zoom In">
+            <svg id="zoomin-svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+            </svg>
+            <svg id="zoomout-svg" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM13.5 10.5h-6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right next look switch -->
+        <button onclick="nextLightboxSlide()" class="cursor-pointer absolute right-4 md:right-12 z-20 w-12 h-12 rounded-full border border-neutral-800 hover:border-cotton-300 flex items-center justify-center text-neutral-400 hover:text-white bg-neutral-950/50 hover:bg-black/90 transition-all duration-300 transform -translate-y-1/2 top-1/2" aria-label="Next Look">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </button>
+
+      </div>
+
+      <!-- Bottom descriptor tag strip -->
+      <div class="px-6 py-6 border-t border-neutral-950 bg-black/50 w-full relative z-20 flex flex-col items-center">
+        <!-- Autoplay process slide indicator timeline -->
+        <div class="w-full max-w-lg h-[2px] bg-neutral-900 mb-4 overflow-hidden relative rounded-full" id="slideshow-progressbar-container" style="display: none;">
+          <div id="slideshow-progressbar" class="h-full bg-cotton-400 w-0 transition-all duration-100 ease-linear rounded-full"></div>
+        </div>
+        <div class="max-w-xl text-center space-y-1">
+          <h5 id="lightbox-title" class="font-cute text-lg md:text-xl text-white font-bold">Couture Radiance</h5>
+          <p id="lightbox-desc" class="font-mono text-[10px] text-cotton-400 font-bold uppercase tracking-widest">VOL XXVIII // SERIES 01</p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SYSTEM SCRIPTS IMPLEMENTATION -->
+    <script type="text/javascript">
+      
+      // Strict standard local pathways
+      const GALLERY_IMAGES = [
+        'faith1.jpg',
+        'faith2.jpg',
+        'faith3.jpg',
+        'faith4.jpg',
+        'faith5.jpg',
+        'faith6.jpg',
+        'faith7.jpg',
+        'faith8.jpg',
+        'faith9.jpg',
+        'faith10.jpg',
+        'faith11.jpg',
+        'faith12.jpg',
+        'faith13.jpg',
+        'faith14.jpg',
+        'faith15.jpg',
+        'faith16.jpg'
+      ];
+
+      // Playful titles/commentary roasts for the gorgeous portraits
+      const GALLERY_TITLES = [
+        { title: "Couture Radiance 👸🏻", sub: "Faith literally commanding the room. Laser focus alignment." },
+        { title: "Golden Attitude 💅", sub: "The decisive mirror pose. Respect standard rules." },
+        { title: "Luxury Shimmer 💸", sub: "Billionaire heiress status activated. Mentally demanding dessert." },
+        { title: "Aesthetic Grace 👑", sub: "Outfit coordinates look standard-elevating. A++ rating." },
+        { title: "Classic Elegance ⭐", sub: "Took exactly 45 mirror snaps to secure this. Respect the grind!" },
+        { title: "Chic Silhouette 💎", sub: "Pure model preset mode. Background audience are officially dazzled." },
+        { title: "Visual Poetry 🎞️", sub: "Bespoke cinematic style sheet. Playing elite jazz in her head." },
+        { title: "Sunset Focus 🌅", sub: "Golden hour works overtime. Standards strictly non-negotiable." },
+        { title: "The Allure Mode ✨", sub: "Someone told her it's not that serious. She disagreed." },
+        { title: "Floral Golden Hour 🌺", sub: "Currently staring directly into our credit card profile." },
+        { title: "Faith's Smile 😄", sub: "A absolute superstar smiley event. Rarer than gold, twice as sparkly." },
+        { title: "Vogue Demeanor 👑", sub: "Vogue editor office are officially in complete tears of joy." },
+        { title: "Timeless Silhouette 🚶‍♀️", sub: "Pedestrian velocity is way too slow for her walking speed anyway." },
+        { title: "Gold Accent Details ✨", sub: "Premium details check. Basic features have been fully deleted." },
+        { title: "Feminine Force 👊", sub: "Undisputed heavy-weight champion of swimming pool segments." },
+        { title: "Pure Presence 💖", sub: "Grand summary lookbook final: Absolute perfection." }
+      ];
+
+      // Highly funny praises array for COMPLIMENT GENERATOR
+      const FUNNY_COMPLIMENTS = [
+        { text: "MENTAL PROFILE: Commands absolute respect under every system condition. 👸🏻", tag: "TELEMETRY LEVEL: MAX" },
+        { text: "ATTITUDE STATUS: Standards have been locked at 1000% higher than average citizens. 🥱", tag: "ALERT: NO BARRIER LOWERING ALLOWED" },
+        { text: "SWIMMING TELEMETRY: Swim index exceeds the international marine protocol of excellence. 🏊‍♀️🐟", tag: "VELOCITY: HYDRODYNAMIC" },
+        { text: "PREPARATION DURATION: Verified mirror prep time requires precisely 4.5 hours of focus. 💅", tag: "ACCURACY: HIGH DEFINITION" },
+        { text: "SMILE RARITY SCORE: Rare star sparkle event detected. Immediate premium vibes. ✨💛", tag: "INDEX: ULTRA EXQUISITE" },
+        { text: "VIBE LEVEL CHECK: 100% Certified Queen. Standard citizens are left fully speechless.", tag: "STATUS: UNMATCHED" },
+        { text: "SWEETNESS CHECKER: Loves cake, commands cake updates, is highly authorized for all cupcakes. 🧁", tag: "CLEARANCE: EMPIRE AUTHORIZED" },
+        { text: "SWIMMING SPEED TELEMETRY: Standard pool water is simply too slow for her hydrodynamic stride! 🥇", tag: "UNIT: WARP POOL VELOCITY" }
+      ];
+
+      // State tracking
+      const audio = document.getElementById('bg-audio');
+      const enterButton = document.getElementById('enter-button');
+      const welcomeGate = document.getElementById('welcome-gate');
+      const musicBtn = document.getElementById('music-btn');
+      const playIcon = document.getElementById('play-icon');
+      const pauseIcon = document.getElementById('pause-icon');
+      const vinylCd = document.getElementById('vinyl-cd');
+
+      let isPlaying = false;
+      let activeIndex = 0;
+      let slideshowInterval = null;
+      let slideshowTimer = 0;
+      const slideshowDuration = 3000;
+      let isZoomed = false;
+
+      // Realtime Audio Synthesizer via Web Audio API (Comic, cute, bouncy sounds!)
+      function playCuteSynth(type) {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          
+          if (type === 'pop') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(320, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1050, ctx.currentTime + 0.12);
+            gain.gain.setValueAtTime(0.12, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.12);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.12);
+          } 
+          else if (type === 'twinkle') {
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6 elegant fast arpeggio
+            notes.forEach((freq, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.04);
+              gain.gain.setValueAtTime(0, ctx.currentTime);
+              gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + idx * 0.04 + 0.01);
+              gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.04 + 0.12);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(ctx.currentTime + idx * 0.04);
+              osc.stop(ctx.currentTime + idx * 0.04 + 0.14);
+            });
+          } 
+          else if (type === 'horn') {
+            const osc1 = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc1.type = 'sawtooth';
+            osc2.type = 'triangle';
+            osc1.frequency.setValueAtTime(261.63, ctx.currentTime); // Middle C slide
+            osc1.frequency.exponentialRampToValueAtTime(392.00, ctx.currentTime + 0.25);
+            osc2.frequency.setValueAtTime(263, ctx.currentTime);
+            osc2.frequency.exponentialRampToValueAtTime(395, ctx.currentTime + 0.25);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.06, ctx.currentTime + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(ctx.destination);
+            osc1.start();
+            osc2.start();
+            osc1.stop(ctx.currentTime + 0.28);
+            osc2.stop(ctx.currentTime + 0.28);
+          }
+        } catch (e) {
+          console.log("Audio contexts blocked momentarily.");
+        }
+      }
+
+      // Enter Surprises Gate Handler
+      function startAndUnlock() {
+        playCuteSynth('twinkle');
+        
+        welcomeGate.classList.add('transition-all', 'duration-700', 'translate-y-full', 'opacity-0');
+        setTimeout(() => {
+          welcomeGate.style.display = 'none';
+        }, 750);
+
+        // Auto trigger first play for premium experience
+        audio.play().then(() => {
+          isPlaying = true;
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          vinylCd.classList.add('animate-spin-slow');
+        }).catch(err => {
+          console.log("Interactive gesture bypass triggered play request rejection.");
+        });
+      }
+
+      enterButton.addEventListener('click', startAndUnlock);
+
+      // Simple Toggle audio widget
+      function toggleAudio() {
+        if (isPlaying) {
+          audio.pause();
+          isPlaying = false;
+          playIcon.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+          vinylCd.classList.remove('animate-spin-slow');
+          playCuteSynth('pop');
+        } else {
+          audio.play().then(() => {
+            isPlaying = true;
+            playIcon.classList.add('hidden');
+            pauseIcon.classList.remove('hidden');
+            vinylCd.classList.add('animate-spin-slow');
+            playCuteSynth('twinkle');
+          });
+        }
+      }
+
+      musicBtn.addEventListener('click', toggleAudio);
+
+
+      // LIGHTBOX COMPONENT SENSE
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxDesc = document.getElementById('lightbox-desc');
+      
+      const slideshowToggle = document.getElementById('slideshow-toggle');
+      const slideshowStatus = document.getElementById('slideshow-status');
+      const slideshowDot = document.getElementById('slideshow-dot');
+      const progressContainer = document.getElementById('slideshow-progressbar-container');
+      const progressBar = document.getElementById('slideshow-progressbar');
+
+      function openLightbox(index) {
+        playCuteSynth('pop');
+        activeIndex = index;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        updateLightboxContent();
+        resetZoom();
+
+        // Release rapid fun star bursts
+        blastGlitterCluster(window.innerWidth / 2, window.innerHeight / 2, 20);
+      }
+
+      function closeLightbox() {
+        playCuteSynth('pop');
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        stopSlideshow();
+        resetZoom();
+      }
+
+      function updateLightboxContent() {
+        lightboxImg.classList.add('scale-95', 'opacity-0');
+        
+        // Grab lookbook image
+        lightboxImg.src = GALLERY_IMAGES[activeIndex];
+        
+        // Update descriptors
+        lightboxCounter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / 16`;
+        lightboxTitle.textContent = GALLERY_TITLES[activeIndex].title;
+        lightboxDesc.textContent = GALLERY_TITLES[activeIndex].sub;
+
+        setTimeout(() => {
+          lightboxImg.classList.remove('scale-95', 'opacity-0');
+          lightboxImg.classList.add('scale-100');
+        }, 60);
+      }
+
+      function nextLightboxSlide() {
+        playCuteSynth('pop');
+        activeIndex = (activeIndex + 1) % 16;
+        updateLightboxContent();
+        resetZoom();
+        if (slideshowInterval) {
+          resetSlideshowTimer(); 
+        }
+      }
+
+      function prevLightboxSlide() {
+        playCuteSynth('pop');
+        activeIndex = (activeIndex - 1 + 16) % 16;
+        updateLightboxContent();
+        resetZoom();
+        if (slideshowInterval) {
+          resetSlideshowTimer();
+        }
+      }
+
+      // Interactive Zoom Feature
+      function toggleLightboxZoom() {
+        playCuteSynth('pop');
+        const zoomin = document.getElementById('zoomin-svg');
+        const zoomout = document.getElementById('zoomout-svg');
+        
+        if (!isZoomed) {
+          lightboxImg.style.transform = 'scale(1.4)';
+          lightboxImg.style.cursor = 'zoom-out';
+          zoomin.classList.add('hidden');
+          zoomout.classList.remove('hidden');
+          isZoomed = true;
+        } else {
+          resetZoom();
+        }
+      }
+
+      function resetZoom() {
+        const zoomin = document.getElementById('zoomin-svg');
+        const zoomout = document.getElementById('zoomout-svg');
+        lightboxImg.style.transform = 'scale(1.0)';
+        lightboxImg.style.cursor = 'zoom-in';
+        if (zoomin && zoomout) {
+          zoomin.classList.remove('hidden');
+          zoomout.classList.add('hidden');
+        }
+        isZoomed = false;
+      }
+
+      // Playful Slideshow Features
+      function toggleSlideshow() {
+        playCuteSynth('pop');
+        if (slideshowInterval) {
+          stopSlideshow();
+        } else {
+          startSlideshow();
+        }
+      }
+
+      function startSlideshow() {
+        slideshowStatus.textContent = "Slideshow Active";
+        slideshowDot.classList.remove('bg-neutral-600');
+        slideshowDot.classList.add('bg-pink-500', 'animate-ping');
+        progressContainer.style.display = 'block';
+        resetSlideshowTimer();
+        
+        slideshowInterval = setInterval(() => {
+          slideshowTimer += 100;
+          const percent = (slideshowTimer / slideshowDuration) * 100;
+          progressBar.style.width = `${percent}%`;
+
+          if (slideshowTimer >= slideshowDuration) {
+            nextLightboxSlide();
+          }
+        }, 100);
+      }
+
+      function stopSlideshow() {
+        if (slideshowInterval) {
+          clearInterval(slideshowInterval);
+          slideshowInterval = null;
+        }
+        slideshowStatus.textContent = "Slideshow Off";
+        slideshowDot.classList.remove('bg-pink-500', 'animate-ping');
+        slideshowDot.classList.add('bg-neutral-600');
+        progressContainer.style.display = 'none';
+        progressBar.style.width = '0%';
+      }
+
+      function resetSlideshowTimer() {
+        slideshowTimer = 0;
+        progressBar.style.width = '0%';
+      }
+
+      slideshowToggle.addEventListener('click', toggleSlideshow);
+
+
+      // 4. THE INTERACTIVE ENVELOPE TOGGLER
+      const envelope = document.getElementById('interactive-envelope');
+      const sealText = document.getElementById('seal-text');
+      let isEnvelopeOpen = false;
+
+      function toggleEnvelope(event) {
+        event.stopPropagation();
+        
+        if (!isEnvelopeOpen) {
+          playCuteSynth('twinkle');
+          envelope.classList.add('open');
+          sealText.textContent = "COUTURE OPENED";
+          isEnvelopeOpen = true;
+          
+          // Confetti explosion from seal location
+          const rect = envelope.getBoundingClientRect();
+          blastGlitterCluster(rect.left + rect.width / 2, rect.top + rect.height / 2, 25);
+        } else {
+          playCuteSynth('pop');
+          envelope.classList.remove('open');
+          sealText.textContent = "TAP TO OPEN";
+          isEnvelopeOpen = false;
+        }
+      }
+
+
+      // 5. INTERACTIVE VIBES AND TELEMETRY CONTROLLER
+      let lastVibeIndex = -1;
+      function triggerHype(category) {
+        playCuteSynth('twinkle');
+        
+        const screenContent = document.getElementById('vibe-screen-content');
+        screenContent.style.opacity = 0;
+        screenContent.style.transform = 'scale(0.95)';
+        
+        setTimeout(() => {
+          let chosen = null;
+          
+          if (category === 'compliment') {
+            // Pick a funny compliment
+            let idx = Math.floor(Math.random() * FUNNY_COMPLIMENTS.length);
+            while(idx === lastVibeIndex) { idx = Math.floor(Math.random() * FUNNY_COMPLIMENTS.length); }
+            lastVibeIndex = idx;
+            chosen = FUNNY_COMPLIMENTS[idx];
+          } 
+          else if (category === 'telemetry') {
+            chosen = {
+              text: `"Faith commands: 100% elevation on all coordinates. Basic lifestyle attempts fully rejected." 💅`,
+              tag: "STANDARDS VALUE: EXCELLENT"
+            };
+          } 
+          else if (category === 'swimming') {
+            chosen = {
+              text: `"SWIMMING METRICS: Hydrodynamic warp speed reached! Standards remain afloat under extreme conditions." 🐠🏊‍♀️`,
+              tag: "COGNIZANT SWIMMING TELEMETRY"
+            };
+          } 
+          else if (category === 'cake') {
+            chosen = {
+              text: `"THE EMPIRE CAKE CLEARANCE: Confirmed secure in the cold storage. Decisive slices will be eaten!" 🍰🎁`,
+              tag: "CAKE DEFENSE PRESET"
+            };
+          }
+
+          document.querySelector('#vibe-screen-content p').innerHTML = chosen.text;
+          document.querySelector('#vibe-screen-content #vibe-screen-tag').textContent = chosen.tag;
+          
+          screenContent.style.opacity = 1;
+          screenContent.style.transform = 'scale(1.0)';
+          
+          // Emit local playful sparkles at button click
+          blastGlitterCluster(window.innerWidth / 2, window.innerHeight / 2, 10);
+        }, 200);
+      }
+
+
+      // 6. HELIUM BALLONS AND MOVING GLITTER PARTICLES CANVAS VIEW
+      const canvas = document.getElementById('balloon-canvas');
+      const ctx = canvas.getContext('2d');
+
+      // Adjust size dynamically
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Balloons array
+      let balloons = [];
+      const balloonEmojis = ['🎈', '💖', '✨', '👑', '🧁', '🦄', '🎉'];
+
+      class HeliumBalloon {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = canvas.height + 100 + Math.random() * 200;
+          this.emoji = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+          this.speedY = 1.0 + Math.random() * 1.5;
+          this.oscillationSpeed = 0.01 + Math.random() * 0.02;
+          this.oscillationRange = 15 + Math.random() * 25;
+          this.angle = Math.random() * Math.PI;
+          this.opacity = 0.65 + Math.random() * 0.35;
+          this.scale = 22 + Math.random() * 26;
+        }
+
+        update() {
+          this.y -= this.speedY;
+          this.angle += this.oscillationSpeed;
+          this.currentX = this.x + Math.sin(this.angle) * this.oscillationRange;
+          
+          // Re-spawn bottom if went off-screen
+          if (this.y < -100) {
+            this.y = canvas.height + 100;
+            this.x = Math.random() * canvas.width;
+          }
+        }
+
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.opacity;
+          ctx.font = `${this.scale}px serif`;
+          ctx.fillText(this.emoji, this.currentX, this.y);
+          ctx.restore();
+        }
+      }
+
+      // Initialize particles count
+      for (let i = 0; i < 18; i++) {
+        balloons.push(new HeliumBalloon());
+      }
+
+      // Paint loop
+      function animateBalloons() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        balloons.forEach(b => {
+          b.update();
+          b.draw();
+        });
+
+        requestAnimationFrame(animateBalloons);
+      }
+      animateBalloons();
+
+
+      // 7. GLITTER CLICK TRIAL CONVENTIONS
+      function blastGlitterCluster(x, y, count) {
+        for (let i = 0; i < count; i++) {
+          createGlitter(x, y);
+        }
+      }
+
+      function createGlitter(x, y) {
+        const glitter = document.createElement('div');
+        glitter.className = 'glitter-sparkle';
+        
+        // Pick an emoji or a colored star
+        const emojiOptions = ['💖', '✨', '🧁', '⭐', '🎈'];
+        glitter.innerHTML = emojiOptions[Math.floor(Math.random() * emojiOptions.length)];
+        glitter.style.fontSize = `${12 + Math.random() * 16}px`;
+        glitter.style.left = `${x}px`;
+        glitter.style.top = `${y}px`;
+        
+        // Dynamic explosion coordinates offsets
+        const angle = Math.random() * Math.PI * 2;
+        const radius = 30 + Math.random() * 90;
+        const tx = Math.cos(angle) * radius;
+        const ty = Math.sin(angle) * radius;
+        
+        glitter.style.setProperty('--tw-tx', `${tx}px`);
+        glitter.style.setProperty('--tw-ty', `${ty}px`);
+        glitter.style.setProperty('--tw-scale', `${0.6 + Math.random() * 1.0}`);
+        
+        document.body.appendChild(glitter);
+        
+        // Delete after animation
+        setTimeout(() => {
+          glitter.remove();
+        }, 800);
+      }
+
+      // Trail trail tracking mouse moves
+      let lastMove = 0;
+      window.addEventListener('mousemove', e => {
+        const now = Date.now();
+        if (now - lastMove > 90) { // Limit frequency to minimize lag
+          createGlitter(e.clientX, e.clientY);
+          lastMove = now;
+        }
+      });
+
+      // Simple touch tracking mouse moves too
+      window.addEventListener('touchmove', e => {
+        const now = Date.now();
+        if (now - lastMove > 100) {
+          const touch = e.touches[0];
+          createGlitter(touch.clientX, touch.clientY);
+          lastMove = now;
+        }
+      }, { passive: true });
+
+      // Clean window click event to spawn bursts
+      window.addEventListener('click', e => {
+        // Exclude specific elements to prevent multiple synthetics
+        if (e.target.closest('button') || e.target.closest('a') || e.target.closest('#interactive-envelope') || e.target.closest('#music-widget')) {
+          return;
+        }
+        playCuteSynth('pop');
+        blastGlitterCluster(e.clientX, e.clientY, 10);
+      });
+
+      function blastExplicitSparks(e) {
+        // Explicit button triggers sound & giant burst of joy
+        playCuteSynth('horn');
+        const rect = e.currentTarget.getBoundingClientRect();
+        blastGlitterCluster(rect.left + rect.width / 2, rect.top + rect.height / 2, 30);
+      }
+
+      function scrollToTop() {
+        playCuteSynth('twinkle');
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }
+
+
+      // 8. KEYBOARD NAVIGATION
+      window.addEventListener('keydown', e => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') nextLightboxSlide();
+        if (e.key === 'ArrowLeft') prevLightboxSlide();
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+    </script>
+  </body>
+</html>
